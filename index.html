@@ -239,6 +239,7 @@
           <label>Kilka słów o firmie<textarea name="opis" rows="4" placeholder="Np. salon fryzjerski, chcę cennik i zdjęcia"></textarea></label>
           <button class="btn" type="submit">Wyślij zapytanie</button>
           <p class="note">Po kliknięciu otworzy się Twoja poczta z gotową wiadomością, wystarczy ją wysłać.</p>
+          <p class="note">Administratorem danych podanych w formularzu jest <span class="cfg-name"></span>. Dane wykorzystam wyłącznie do odpowiedzi na zapytanie i przygotowania wyceny (art. 6 ust. 1 lit. b RODO). Szczegóły i Twoje prawa: <a href="polityka-prywatnosci.html">Polityka prywatności</a>.</p>
         </form>
         <div class="contact-direct">
           <a id="callLink" href="#"><span>📞</span><div>Zadzwoń<br><small class="note" id="phoneText"></small></div></a>
@@ -251,7 +252,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> <span id="ownerName"></span> · Strony internetowe dla firm · Sokołów Podlaski</div>
+  <div class="wrap">© <span id="yr"></span> <span id="ownerName"></span> · Strony internetowe dla firm · Sokołów Podlaski · <a href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a></div>
 </footer>
 
 <script>
@@ -263,6 +264,7 @@
 
   document.getElementById('yr').textContent = new Date().getFullYear();
   document.getElementById('ownerName').textContent = CONFIG.name;
+  document.querySelectorAll('.cfg-name').forEach(el => el.textContent = CONFIG.name);
   const tel = CONFIG.phone.replace(/\s/g,'');
   document.getElementById('callLink').href = 'tel:' + tel;
   document.getElementById('phoneText').textContent = CONFIG.phone;
