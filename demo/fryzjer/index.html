@@ -96,7 +96,6 @@
   footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
   .float{position:fixed;right:18px;bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:6}
 
-  /* --- bajery --- */
   .burger{display:none;margin-left:auto;background:none;border:0;font-size:28px;cursor:pointer;padding:6px;color:var(--ink)}
   @media(max-width:720px){
     .burger{display:block}
@@ -302,7 +301,6 @@
 <footer>© Salon „Lustro” (firma fikcyjna) · Strona demonstracyjna wykonana przez <a href="../../">Strony.Sokołów</a></footer>
 <a class="btn float" href="tel:+48000000000">📞 Zadzwoń</a>
 <script>
-  // --- godziny otwarcia: [otwarcie, zamknięcie] w minutach, indeks = dzień tygodnia (0 = niedziela)
   const H = [null, null, [540, 1080], [540, 1080], [540, 1080], [540, 1080], [480, 840]];
   const DAYS = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
   const hm = m => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
@@ -321,12 +319,10 @@
     st.querySelector('span').textContent = `Teraz zamknięte · otwieramy ${when} o ${hm(today ? H[d][0] : H[day][0])}`;
   }
 
-  // --- menu na telefonie
   const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
   burger.onclick = () => { const o = nav.classList.toggle('open'); burger.textContent = o ? '✕' : '☰'; burger.setAttribute('aria-expanded', o); };
   nav.querySelectorAll('a').forEach(a => a.onclick = () => { nav.classList.remove('open'); burger.textContent = '☰'; burger.setAttribute('aria-expanded', false); });
 
-  // --- kalkulator wizyty
   const boxes = document.querySelectorAll('#calcList input');
   const calc = () => {
     let p = 0, t = 0;
@@ -336,14 +332,12 @@
   };
   boxes.forEach(b => b.onchange = calc);
 
-  // --- przed / po
   const range = document.querySelector('#ba input');
   range.oninput = () => {
     document.getElementById('baAfter').style.clipPath = `inset(0 0 0 ${range.value}%)`;
     document.getElementById('baHandle').style.left = range.value + "%";
   };
 
-  // --- quiz: jaka fryzura do Ciebie pasuje?
   const Q = [
     ["Ile czasu rano poświęcasz na włosy?", [["5 minut, bez szaleństw", "a"], ["15–20 minut", "b"], ["Ile trzeba – lubię efekt", "c"]]],
     ["Twoje włosy są raczej…", [["cienkie i proste", "a"], ["falowane", "b"], ["gęste i mocne", "c"]]],
@@ -372,7 +366,6 @@
   }
   drawQuiz();
 
-  // --- animacja przy przewijaniu
   const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   if (io) document.querySelectorAll('section h2, .pack, .review, .person, .usp div, .quiz, .total, .ba').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 </script>
