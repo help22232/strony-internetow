@@ -84,7 +84,6 @@
   .faq details{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:8px;padding:14px 18px}
   .faq summary{cursor:pointer;font-weight:600}
   .faq p{color:var(--muted);margin-top:8px}
-  /* --- bajery --- */
   .burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;padding:4px 6px}
   .status{display:inline-flex;align-items:center;gap:8px;border:1px solid #3a404b;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;color:#e3e5ea;margin-bottom:18px}
   .status i{width:9px;height:9px;border-radius:50%;background:#777}
@@ -296,11 +295,9 @@
 <div class="mbar"><a href="tel:+48000000000">📞 Zadzwoń</a><a href="#wizyta">🗓 Umów wizytę</a></div>
 <script>
   const $ = id => document.getElementById(id);
-  // --- formularz (demo)
   let lastQuote = "";
   $('f').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); $('ok').style.display = 'block'; });
 
-  // --- status: otwarte / zamknięte
   const H = [null, [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 780]];
   const DAYS = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
   const hm = m => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
@@ -313,12 +310,10 @@
     st.querySelector('span').textContent = `Teraz zamknięte · otwieramy ${today ? "dziś" : k === 1 ? "jutro" : DAYS[day]} o ${hm(today ? H[d][0] : H[day][0])}`;
   }
 
-  // --- menu na telefonie
   const burger = document.querySelector('.burger'), nav = document.querySelector('nav');
   burger.onclick = () => { const o = nav.classList.toggle('open'); burger.textContent = o ? '✕' : '☰'; burger.setAttribute('aria-expanded', o); };
   nav.querySelectorAll('a').forEach(a => a.onclick = () => { nav.classList.remove('open'); burger.textContent = '☰'; burger.setAttribute('aria-expanded', false); });
 
-  // --- szybka wycena
   let k = 1;
   document.querySelectorAll('#carSeg button').forEach(b => b.onclick = () => {
     document.querySelectorAll('#carSeg button').forEach(x => x.classList.toggle('on', x === b)); k = +b.dataset.k; quote();
@@ -336,7 +331,6 @@
   svc.forEach(s => s.onchange = quote);
   $('qBtn').onclick = () => { if (lastQuote) document.querySelector('#f textarea').value = "Wycena online: " + lastQuote; };
 
-  // --- przypomnienie o przeglądzie
   let due = null;
   const fmtD = x => x.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
   $('lastDate').max = new Date().toISOString().slice(0, 10);
@@ -364,7 +358,6 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
-  // --- podpowiedź sezonowa (opony)
   const m = now.getMonth();
   const S = m >= 9 || m <= 1 ? ["❄️", "Sezon zimowy", "Średnia temperatura poniżej 7°C – opony zimowe lub całoroczne to podstawa bezpieczeństwa."]
     : m <= 3 ? ["🌱", "Czas na letnie opony", "Gdy temperatura stale przekracza 7°C, zimówki szybko się zużywają. Umów wymianę!"]
@@ -372,7 +365,6 @@
     : ["🍂", "Jesień za pasem", "Zarezerwuj wymianę na zimówki, zanim zrobią się kolejki przy pierwszym przymrozku."];
   $('season').innerHTML = `<b class="ico">${S[0]}</b><div><b>${S[1]}</b><br><span class="note">${S[2]}</span></div>`;
 
-  // --- liczniki + animacja przy przewijaniu
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const count = el => { const to = +el.dataset.to; let i = 0; const t = setInterval(() => { el.textContent = Math.round(++i / 30 * to); if (i >= 30) clearInterval(t); }, 30); };
   if ('IntersectionObserver' in window) {
